@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "localcoach"
+version = "1.0.0"
+description = "Local real-time interview practice assistant for Windows — YK Product"
+requires-python = ">=3.12"
+license = {text = "Proprietary - Copyright (c) 2026 YK Product"}
+
+[project.scripts]
+localcoach = "localcoach.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["localcoach*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

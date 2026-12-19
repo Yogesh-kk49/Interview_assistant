@@ -1,0 +1,1 @@
+"""LocalCoach test suite."""

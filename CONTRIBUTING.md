@@ -13,8 +13,7 @@ This repository is maintained for educational and research purposes under the te
    .venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
-2. Copy `.env.example` to `.env` if you need custom local overrides (never commit `.env`).
-3. Run the existing test suite before making changes:
+2. Create any optional local `.env` overrides if needed (never commit `.env`), and run the existing test suite before making changes:
    ```powershell
    python -m pytest tests/ -q
    ```

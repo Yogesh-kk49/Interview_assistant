@@ -31,6 +31,9 @@ python -m PyInstaller `
     --hidden-import "faster_whisper" `
     --hidden-import "onnxruntime" `
     --hidden-import "httpx" `
+    --hidden-import "dotenv" `
+    --hidden-import "pymupdf" `
+    --hidden-import "docx" `
     --hidden-import "yaml" `
     --hidden-import "scipy.signal" `
     --hidden-import "numpy" `

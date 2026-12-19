@@ -4,9 +4,15 @@ Set WshShell = CreateObject("WScript.Shell")
 appDir = fso.GetParentFolderName(WScript.ScriptFullName)
 WshShell.CurrentDirectory = appDir
 
+venvPythonw = appDir & "\.venv\Scripts\pythonw.exe"
 localAppData = WshShell.ExpandEnvironmentStrings("%LOCALAPPDATA%")
-pythonwExe = localAppData & "\Programs\Python\Python312\pythonw.exe"
-If Not fso.FileExists(pythonwExe) Then
+userPythonw = localAppData & "\Programs\Python\Python312\pythonw.exe"
+
+If fso.FileExists(venvPythonw) Then
+    pythonwExe = venvPythonw
+ElseIf fso.FileExists(userPythonw) Then
+    pythonwExe = userPythonw
+Else
     pythonwExe = "pythonw"
 End If
 

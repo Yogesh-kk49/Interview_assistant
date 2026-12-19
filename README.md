@@ -85,7 +85,6 @@ Interview_assistant/
 │   ├── history/                  # SQLite session history & latency analytics
 │   └── ui/                       # Overlay, settings, history, consent, tray, hotkeys
 ├── tests/                        # Automated pytest suite
-├── .env.example                  # Environment variable template (no real secrets)
 ├── .gitignore                    # Excludes .env, logs, databases, caches, and artifacts
 ├── build.ps1                     # Optional PyInstaller Windows executable builder
 ├── setup.ps1                     # Windows setup script (deps, Ollama models, Silero VAD)
@@ -145,11 +144,7 @@ ollama pull nomic-embed-text
 
 ## ⚙️ Environment Variables
 
-Copy `.env.example` to `.env` if you want to override defaults locally (never commit `.env`):
-
-```powershell
-Copy-Item .env.example .env
-```
+LocalCoach runs out-of-the-box with zero environment setup. If you want to override defaults locally, you can set system environment variables or create a local `.env` file (excluded by `.gitignore`):
 
 | Variable | Default | Description |
 |---|---|---|

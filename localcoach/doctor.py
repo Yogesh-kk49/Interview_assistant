@@ -215,6 +215,24 @@ def run_doctor(config=None) -> int:
                 _warn("Default device test", result.get('error', 'Failed'))
         else:
             all_pass &= _check("Default loopback", False, "No default device found")
+
+        # Check microphone input devices & resampler/VAD readiness (integrates diag_audio/gain/vad checks)
+        if hasattr(dm, "list_input_devices"):
+            input_devices = dm.list_input_devices()
+            _check("Input microphones found", len(input_devices) > 0,
+                   f"{len(input_devices)} device(s)")
+            default_mic = dm.get_default_input()
+            if default_mic:
+                print(f"    • Default mic: {default_mic.name} ({default_mic.sample_rate}Hz)")
+
+        try:
+            import numpy as np
+            from localcoach.vad.silero_vad import SileroVAD
+            vad = SileroVAD(threshold=0.5)
+            prob = vad.get_speech_probability(np.zeros(512, dtype=np.float32))
+            _check("Silero VAD ONNX", 0.0 <= prob <= 1.0, f"Loaded (silence prob={prob:.4f})")
+        except Exception as vad_err:
+            _warn("Silero VAD ONNX", f"Check failed: {vad_err}")
     except ImportError as e:
         all_pass &= _check("PyAudioWPatch", False, f"Not installed: {e}")
         print("    Fix: pip install PyAudioWPatch")
@@ -249,12 +267,13 @@ def run_doctor(config=None) -> int:
         ("faster-whisper", "faster_whisper"),
         ("onnxruntime", "onnxruntime"),
         ("httpx", "httpx"),
-        ("PyMuPDF", "fitz"),
+        ("python-dotenv", "dotenv"),
+        ("PyMuPDF", "pymupdf"),
         ("python-docx", "docx"),
         ("numpy", "numpy"),
         ("scipy", "scipy"),
         ("PyYAML", "yaml"),
-        ("pynvml", "pynvml"),
+        ("nvidia-ml-py (pynvml)", "pynvml"),
     ]
     for name, module in deps:
         try:

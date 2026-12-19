@@ -13,7 +13,7 @@ Write-Host ""
 Write-Host "[1/7] Checking Python..." -ForegroundColor Yellow
 try {
     $pythonVersion = python --version 2>&1
-    if ($pythonVersion -match "Python 3\.1[2-9]") {
+    if ($pythonVersion -match "Python 3\.(1[2-9]|[2-9]\d)") {
         Write-Host "  OK: $pythonVersion" -ForegroundColor Green
     } else {
         Write-Host "  WARNING: $pythonVersion found. Python 3.12+ recommended." -ForegroundColor DarkYellow
@@ -102,7 +102,7 @@ if (Test-Path $vadPath) {
 } else {
     New-Item -ItemType Directory -Path $vadDir -Force | Out-Null
     try {
-        $vadUrl = "https://github.com/snakers4/silero-vad/raw/master/files/silero_vad.onnx"
+        $vadUrl = "https://github.com/snakers4/silero-vad/raw/master/src/silero_vad/data/silero_vad.onnx"
         Invoke-WebRequest -Uri $vadUrl -OutFile $vadPath -UseBasicParsing
         Write-Host "  OK: Silero VAD model downloaded." -ForegroundColor Green
     } catch {
